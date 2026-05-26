@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Alchemist's Vault | Colorful Funky Candle Brand</title>
+  <meta name="description" content="A colorful, funky landing page design for The Alchemist's Vault, a playful candle and ritual-inspired lifestyle brand." />
+
+  <style>
+    :root {
+      --ink: #211936;
+      --cream: #fff6dc;
+      --orange: #ff8a3d;
+      --pink: #ff4f8b;
+      --purple: #7b4dff;
+      --yellow: #ffd34e;
+      --teal: #19c7b9;
+      --green: #65d66e;
+      --soft: #fffaf0;
+      --white: #ffffff;
+      --shadow: 0 24px 70px rgba(45, 26, 83, 0.16);
+      --radius-xl: 32px;
+      --radius-md: 20px;
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 211, 78, 0.42), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(255, 79, 139, 0.28), transparent 26%),
+        linear-gradient(180deg, #fff3c7 0%, #fffaf0 48%, #f7eeff 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--container));
+      margin-inline: auto;
+    }
+
+    .top-strip {
+      background: var(--ink);
+      color: var(--cream);
+      text-align: center;
+      font-size: 0.92rem;
+      padding: 10px 20px;
+      letter-spacing: 0.2px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 250, 240, 0.76);
+      border-bottom: 1px solid rgba(33, 25, 54, 0.08);
+    }
+
+    .nav-inner {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--pink), var(--yellow));
+      padding: 6px;
+      box-shadow: 0 14px 30px rgba(123, 77, 255, 0.24);
+      object-fit: cover;
+    }
+
+    .logo-fallback {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(from 180deg, var(--purple), var(--pink), var(--orange), var(--yellow), var(--teal), var(--purple));
+      color: var(--white);
+      font-weight: 950;
+      font-size: 1.05rem;
+      box-shadow: 0 14px 30px rgba(123, 77, 255, 0.24);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--pink);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) rotate(-1deg);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--pink);
+      color: var(--white);
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+
+    .btn-ghost {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .hero {
+      position: relative;
+      padding: 86px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--green);
+      font-weight: 950;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 5px 5px 0 var(--ink);
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(3.35rem, 8vw, 6.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.08em;
+      max-width: 760px;
+      font-weight: 1000;
+    }
+
+    .hero-title-pop {
+      color: var(--purple);
+      text-shadow: 5px 5px 0 var(--yellow);
+      display: inline-block;
+      transform: rotate(-2deg);
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 24px 0 30px;
+      font-size: clamp(1.06rem, 2vw, 1.22rem);
+      color: rgba(33, 25, 54, 0.78);
+      font-weight: 650;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-badges {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mini-badge {
+      padding: 11px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      background: var(--white);
+      font-weight: 900;
+      box-shadow: 5px 5px 0 rgba(33, 25, 54, 0.9);
+    }
+
+    .mini-badge:nth-child(2) {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .mini-badge:nth-child(3) {
+      background: var(--yellow);
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 560px;
+      display: grid;
+      place-items: center;
+    }
+
+    .blob-card {
+      position: relative;
+      width: min(100%, 520px);
+      min-height: 520px;
+      border: 3px solid var(--ink);
+      border-radius: 42% 58% 46% 54% / 55% 44% 56% 45%;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.6), transparent 18%),
+        linear-gradient(145deg, var(--purple), var(--pink) 45%, var(--orange));
+      box-shadow: 18px 18px 0 var(--ink);
+      overflow: hidden;
+      animation: floaty 5s ease-in-out infinite;
+    }
+
+    .sun-ring {
+      position: absolute;
+      inset: 38px;
+      border: 16px solid rgba(255, 211, 78, 0.75);
+      border-radius: 50%;
+    }
+
+    .candle-scene {
+      position: absolute;
+      left: 50%;
+      bottom: 42px;
+      transform: translateX(-50%);
+      width: 330px;
+      height: 360px;
+    }
+
+    .candle {
+      position: absolute;
+      bottom: 0;
+      width: 92px;
+      border: 3px solid var(--ink);
+      border-radius: 18px 18px 12px 12px;
+      box-shadow: 8px 8px 0 rgba(33, 25, 54, 0.7);
+    }
+
+    .candle::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -58px;
+      width: 36px;
+      height: 52px;
+      transform: translateX(-50%);
+      background: var(--yellow);
+      border: 3px solid var(--ink);
+      border-radius: 50% 50% 52% 48% / 70% 70% 32% 30%;
+      box-shadow: 0 0 42px rgba(255, 211, 78, 0.9);
+      animation: flame 1.3s ease-in-out infinite alternate;
+    }
+
+    .candle::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -13px;
+      width: 4px;
+      height: 22px;
+      transform: translateX(-50%);
+      background: var(--ink);
+      border-radius: 99px;
+    }
+
+    .candle-one {
+      height: 220px;
+      left: 112px;
+      background: var(--cream);
+      z-index: 3;
+    }
+
+    .candle-two {
+      height: 172px;
+      left: 28px;
+      background: var(--teal);
+      z-index: 2;
+    }
+
+    .candle-three {
+      height: 136px;
+      right: 30px;
+      background: var(--yellow);
+      z-index: 1;
+    }
+
+    .label {
+      position: absolute;
+      left: 50%;
+      top: 74px;
+      transform: translateX(-50%) rotate(-4deg);
+      width: 72px;
+      height: 58px;
+      border: 2px solid var(--ink);
+      background: var(--pink);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-size: 1.7rem;
+    }
+
+    .sparkle {
+      position: absolute;
+      border: 3px solid var(--ink);
+      background: var(--yellow);
+      transform: rotate(12deg);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .sparkle-one {
+      top: 60px;
+      right: 36px;
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+    }
+
+    .sparkle-two {
+      bottom: 80px;
+      left: 10px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .orbit-word {
+      position: absolute;
+      right: -24px;
+      top: 46%;
+      transform: rotate(8deg);
+      padding: 14px 18px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 8px 8px 0 var(--ink);
+      font-weight: 1000;
+      font-size: 1.05rem;
+    }
+
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-inline: auto;
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-size: 0.82rem;
+      font-weight: 1000;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h2 {
+      font-size: clamp(2.4rem, 5vw, 4.3rem);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+      font-weight: 1000;
+    }
+
+    .section-heading p {
+      margin-top: 18px;
+      font-size: 1.08rem;
+      color: rgba(33, 25, 54, 0.75);
+      font-weight: 650;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .category-card {
+      position: relative;
+      min-height: 230px;
+      padding: 24px;
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 10px 10px 0 var(--ink);
+      transition: transform 0.2s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px) rotate(-1deg);
+    }
+
+    .category-card:nth-child(1) { background: var(--pink); color: var(--white); }
+    .category-card:nth-child(2) { background: var(--yellow); }
+    .category-card:nth-child(3) { background: var(--teal); color: var(--white); }
+    .category-card:nth-child(4) { background: var(--purple); color: var(--white); }
+
+    .category-card span {
+      font-size: 3rem;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .category-card h3 {
+      font-size: 1.55rem;
+      line-height: 1;
+      margin-bottom: 12px;
+      letter-spacing: -0.04em;
+      font-weight: 1000;
+    }
+
+    .category-card p {
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .products-wrap {
+      position: relative;
+      padding: 36px;
+      border: 3px solid var(--ink);
+      border-radius: 42px;
+      background: rgba(255, 255, 255, 0.58);
+      box-shadow: var(--shadow);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 420px;
+      overflow: hidden;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-xl);
+      box-shadow: 9px 9px 0 var(--ink);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px) rotate(1deg);
+      box-shadow: 14px 14px 0 var(--ink);
+    }
+
+    .product-visual {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.65), transparent 24%),
+        linear-gradient(135deg, rgba(255, 211, 78, 0.9), rgba(255, 79, 139, 0.82));
+    }
+
+    .product-card:nth-child(2) .product-visual {
+      background: linear-gradient(135deg, rgba(25, 199, 185, 0.9), rgba(123, 77, 255, 0.76));
+    }
+
+    .product-card:nth-child(3) .product-visual {
+      background: linear-gradient(135deg, rgba(101, 214, 110, 0.9), rgba(255, 211, 78, 0.8));
+    }
+
+    .product-card:nth-child(4) .product-visual {
+      background: linear-gradient(135deg, rgba(123, 77, 255, 0.86), rgba(255, 138, 61, 0.82));
+    }
+
+    .product-img {
+      width: 150px;
+      height: 170px;
+      object-fit: contain;
+      filter: drop-shadow(10px 18px 0 rgba(33, 25, 54, 0.2));
+    }
+
+    .product-placeholder {
+      width: 124px;
+      height: 164px;
+      border: 3px solid var(--ink);
+      border-radius: 24px 24px 14px 14px;
+      background: var(--cream);
+      position: relative;
+      box-shadow: 8px 8px 0 rgba(33, 25, 54, 0.72);
+    }
+
+    .product-placeholder::before {
+      content: "";
+      position: absolute;
+      top: -52px;
+      left: 50%;
+      width: 34px;
+      height: 48px;
+      transform: translateX(-50%);
+      background: var(--yellow);
+      border: 3px solid var(--ink);
+      border-radius: 50% 50% 48% 52% / 72% 72% 32% 32%;
+    }
+
+    .product-placeholder::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 52px;
+      height: 68px;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      background: var(--pink);
+    }
+
+    .product-info {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-tag {
+      width: fit-content;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      font-size: 0.78rem;
+      font-weight: 1000;
+      margin-bottom: 12px;
+    }
+
+    .product-info h3 {
+      font-size: 1.38rem;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 10px;
+      font-weight: 1000;
+    }
+
+    .product-info p {
+      color: rgba(33, 25, 54, 0.72);
+      font-weight: 650;
+      margin-bottom: 18px;
+    }
+
+    .price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price {
+      font-size: 1.35rem;
+      font-weight: 1000;
+    }
+
+    .round-btn {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--pink);
+      color: var(--white);
+      font-size: 1.25rem;
+      font-weight: 1000;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .story-panel {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 44px;
+      padding: 42px;
+      border: 3px solid var(--ink);
+      border-radius: 46px;
+      background:
+        radial-gradient(circle at 16% 24%, rgba(255, 211, 78, 0.48), transparent 24%),
+        linear-gradient(135deg, #fff, #f2e7ff);
+      box-shadow: 16px 16px 0 var(--ink);
+    }
+
+    .story-visual {
+      position: relative;
+      min-height: 390px;
+      border: 3px solid var(--ink);
+      border-radius: 38px;
+      background: linear-gradient(145deg, var(--teal), var(--green));
+      overflow: hidden;
+    }
+
+    .story-visual::before {
+      content: "";
+      position: absolute;
+      inset: 50px;
+      border-radius: 50%;
+      border: 18px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .magic-pot {
+      position: absolute;
+      left: 50%;
+      bottom: 46px;
+      transform: translateX(-50%);
+      width: 230px;
+      height: 160px;
+      border: 3px solid var(--ink);
+      border-radius: 48% 52% 44% 56% / 38% 38% 62% 62%;
+      background: var(--purple);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .magic-pot::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -26px;
+      width: 190px;
+      height: 44px;
+      transform: translateX(-50%);
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--cream);
+    }
+
+    .bubble {
+      position: absolute;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 5px 5px 0 var(--ink);
+      animation: bubble 3s ease-in-out infinite;
+    }
+
+    .bubble:nth-child(1) { width: 48px; height: 48px; left: 86px; top: 90px; }
+    .bubble:nth-child(2) { width: 34px; height: 34px; right: 92px; top: 68px; animation-delay: 0.4s; background: var(--pink); }
+    .bubble:nth-child(3) { width: 64px; height: 64px; right: 62px; top: 160px; animation-delay: 0.9s; background: var(--cream); }
+
+    .story-copy h2 {
+      max-width: 620px;
+    }
+
+    .story-copy p {
+      margin-top: 18px;
+      font-size: 1.08rem;
+      color: rgba(33, 25, 54, 0.77);
+      font-weight: 650;
+    }
+
+    .feature-list {
+      margin-top: 26px;
+      display: grid;
+      gap: 13px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      background: var(--white);
+      font-weight: 850;
+    }
+
+    .feature-icon {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--yellow);
+      font-size: 0.9rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .review-card {
+      padding: 28px;
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-xl);
+      background: var(--white);
+      box-shadow: 9px 9px 0 var(--ink);
+    }
+
+    .review-card:nth-child(2) {
+      background: var(--yellow);
+      transform: rotate(1deg);
+    }
+
+    .review-card:nth-child(3) {
+      background: var(--pink);
+      color: var(--white);
+      transform: rotate(-1deg);
+    }
+
+    .stars {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .review-card p {
+      font-size: 1.05rem;
+      font-weight: 750;
+    }
+
+    .reviewer {
+      margin-top: 20px;
+      font-weight: 1000;
+    }
+
+    .newsletter {
+      padding: 58px;
+      border: 3px solid var(--ink);
+      border-radius: 46px;
+      background:
+        radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.5), transparent 18%),
+        linear-gradient(135deg, var(--purple), var(--pink), var(--orange));
+      color: var(--white);
+      box-shadow: 16px 16px 0 var(--ink);
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      max-width: 850px;
+      margin-inline: auto;
+    }
+
+    .newsletter p {
+      max-width: 650px;
+      margin: 18px auto 28px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .newsletter-form {
+      width: min(100%, 620px);
+      margin-inline: auto;
+      display: flex;
+      gap: 12px;
+      padding: 8px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--white);
+      box-shadow: 9px 9px 0 var(--ink);
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 0 18px;
+      min-height: 52px;
+      font: inherit;
+      color: var(--ink);
+      font-weight: 750;
+      background: transparent;
+    }
+
+    .newsletter-form button {
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      padding: 0 24px;
+      font-weight: 1000;
+      cursor: pointer;
+    }
+
+    .footer {
+      padding: 40px 0;
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 850;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(1deg); }
+    }
+
+    @keyframes flame {
+      0% { transform: translateX(-50%) scale(0.94) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.05) rotate(4deg); }
+    }
+
+    @keyframes bubble {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .story-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art {
+        min-height: 500px;
+      }
+
+      .category-grid,
+      .products-grid,
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 28px, var(--container));
+      }
+
+      .nav-inner {
+        min-height: 74px;
+      }
+
+      .brand {
+        font-size: 1.05rem;
+      }
+
+      .nav-actions .btn-ghost {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 58px;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 18vw, 4.6rem);
+      }
+
+      .hero-art {
+        min-height: 390px;
+      }
+
+      .blob-card {
+        min-height: 370px;
+        border-radius: 36px;
+        box-shadow: 10px 10px 0 var(--ink);
+      }
+
+      .candle-scene {
+        width: 250px;
+        height: 270px;
+        bottom: 24px;
+      }
+
+      .candle {
+        width: 70px;
+      }
+
+      .candle-one { height: 170px; left: 90px; }
+      .candle-two { height: 130px; left: 26px; }
+      .candle-three { height: 110px; right: 16px; }
+
+      .orbit-word,
+      .sparkle-one,
+      .sparkle-two {
+        display: none;
+      }
+
+      .category-grid,
+      .products-grid,
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .products-wrap,
+      .story-panel,
+      .newsletter {
+        padding: 22px;
+        border-radius: 32px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+        border-radius: 24px;
+      }
+
+      .newsletter-form button {
+        min-height: 52px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-strip">
+    ✦ Free shipping on ritual bundles over $60 ✦ Hand-poured small batches ✦ Colorful scents for curious souls ✦
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="The Alchemist's Vault home">
+        <!-- Replace assets/logo.png with your uploaded logo file path. The fallback letters appear if the logo does not load. -->
+        <img class="brand-logo" src="assets/logo.png" alt="The Alchemist's Vault logo" onerror="this.outerHTML='<span class=&quot;logo-fallback&quot;>AV</span>'" />
+        <span>The Alchemist's Vault</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#shop">Shop</a>
+        <a href="#rituals">Rituals</a>
+        <a href="#story">Story</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="#shop">Browse</a>
+        <a class="btn btn-primary" href="#newsletter">Join Vault</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">✨ Funky candles. Tiny spells. Big moods.</div>
+          <h1>Unlock your <span class="hero-title-pop">daily magic</span></h1>
+          <p>
+            The Alchemist's Vault creates bold, colorful candles for people who like their homes cozy, playful, and a little mysterious.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#shop">Shop the Collection</a>
+            <a class="btn btn-yellow" href="#rituals">Find Your Scent</a>
+          </div>
+
+          <div class="hero-badges" aria-label="Brand highlights">
+            <span class="mini-badge">Soy Wax</span>
+            <span class="mini-badge">Bold Scents</span>
+            <span class="mini-badge">Gift Ready</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Decorative candle illustration">
+          <div class="blob-card">
+            <div class="sun-ring"></div>
+            <div class="sparkle sparkle-one"></div>
+            <div class="sparkle sparkle-two"></div>
+            <div class="orbit-word">Light the vibe</div>
+            <div class="candle-scene">
+              <div class="candle candle-two"></div>
+              <div class="candle candle-one"><div class="label">✦</div></div>
+              <div class="candle candle-three"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rituals" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Choose your mood</span>
+          <h2>Four ways to turn your room into a vault of vibes.</h2>
+          <p>Use these cards as scent categories, product collections, or landing page feature blocks.</p>
+        </div>
+
+        <div class="category-grid">
+          <article class="category-card">
+            <span>🔥</span>
+            <h3>Ember Energy</h3>
+            <p>Warm, spicy, and confident scents for late-night focus.</p>
+          </article>
+
+          <article class="category-card">
+            <span>🌙</span>
+            <h3>Moonlit Calm</h3>
+            <p>Soft lavender, vanilla, and dreamy notes for slow evenings.</p>
+          </article>
+
+          <article class="category-card">
+            <span>🍊</span>
+            <h3>Citrus Charms</h3>
+            <p>Bright, juicy blends that wake up your space instantly.</p>
+          </article>
+
+          <article class="category-card">
+            <span>🌿</span>
+            <h3>Herbal Vault</h3>
+            <p>Earthy greens, florals, and ritual-inspired home fragrance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Featured drops</span>
+          <h2>Colorful candles with personality.</h2>
+          <p>Replace the product image paths with your actual product images. The layout will stay polished even before images are added.</p>
+        </div>
+
+        <div class="products-wrap">
+          <div class="products-grid">
+            <article class="product-card">
+              <div class="product-visual">
+                <img class="product-img" src="assets/product-1.png" alt="Moon Milk candle" onerror="this.outerHTML='<div class=&quot;product-placeholder&quot;></div>'" />
+              </div>
+              <div class="product-info">
+                <span class="product-tag">Best Seller</span>
+                <h3>Moon Milk Manifest</h3>
+                <p>Lavender, oat milk, vanilla bean, and quiet magic.</p>
+                <div class="price-row">
+                  <span class="price">$24</span>
+                  <a class="round-btn" href="#newsletter" aria-label="Add Moon Milk Manifest">+</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-visual">
+                <img class="product-img" src="assets/product-2.png" alt="Citrus spell candle" onerror="this.outerHTML='<div class=&quot;product-placeholder&quot;></div>'" />
+              </div>
+              <div class="product-info">
+                <span class="product-tag">Fresh</span>
+                <h3>Citrus Spell Jar</h3>
+                <p>Blood orange, bergamot, lime zest, and sparkling sugar.</p>
+                <div class="price-row">
+                  <span class="price">$22</span>
+                  <a class="round-btn" href="#newsletter" aria-label="Add Citrus Spell Jar">+</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-visual">
+                <img class="product-img" src="assets/product-3.png" alt="Garden potion candle" onerror="this.outerHTML='<div class=&quot;product-placeholder&quot;></div>'" />
+              </div>
+              <div class="product-info">
+                <span class="product-tag">Earthy</span>
+                <h3>Garden Potion</h3>
+                <p>Basil, mint leaf, wildflower, and mossy sunlight.</p>
+                <div class="price-row">
+                  <span class="price">$26</span>
+                  <a class="round-btn" href="#newsletter" aria-label="Add Garden Potion">+</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-visual">
+                <img class="product-img" src="assets/product-4.png" alt="Velvet ember candle" onerror="this.outerHTML='<div class=&quot;product-placeholder&quot;></div>'" />
+              </div>
+              <div class="product-info">
+                <span class="product-tag">Cozy</span>
+                <h3>Velvet Ember</h3>
+                <p>Amber, smoked cedar, clove, and warm velvet air.</p>
+                <div class="price-row">
+                  <span class="price">$28</span>
+                  <a class="round-btn" href="#newsletter" aria-label="Add Velvet Ember">+</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="section">
+      <div class="container">
+        <div class="story-panel">
+          <div class="story-visual" aria-label="Decorative alchemy cauldron illustration">
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <div class="magic-pot"></div>
+          </div>
+
+          <div class="story-copy">
+            <span class="section-kicker">Our formula</span>
+            <h2>Equal parts cozy, color, scent, and strange little joy.</h2>
+            <p>
+              The Alchemist's Vault is designed for shoppers who want candles that feel collectible, giftable, and full of character. The visual style is playful enough for social media but clean enough for a real ecommerce brand.
+            </p>
+
+            <div class="feature-list">
+              <div class="feature-item"><span class="feature-icon">1</span> Funky packaging and colorful product drops.</div>
+              <div class="feature-item"><span class="feature-icon">2</span> Scent categories built around moods and mini rituals.</div>
+              <div class="feature-item"><span class="feature-icon">3</span> A bold landing page structure ready for Shopify, WordPress, or custom HTML.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Vault notes</span>
+          <h2>People are already obsessed.</h2>
+          <p>Use these as placeholders until you add real customer reviews.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“The packaging feels like a tiny treasure box. I bought one candle and came back for three more.”</p>
+            <div class="reviewer">Maya R.</div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Finally, candles that do not look boring. The scents are cozy but the brand feels so fun.”</p>
+            <div class="reviewer">Jordan K.</div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Velvet Ember smells expensive, warm, and mysterious. It is my nightstand candle now.”</p>
+            <div class="reviewer">Sam T.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" class="section">
+      <div class="container">
+        <div class="newsletter">
+          <h2>Open the vault for scent drops, bundles, and candle rituals.</h2>
+          <p>Join the list for new launches, seasonal collections, and first access to limited batch candles.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email" aria-label="Email address" />
+            <button type="submit">Join Now</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="logo-fallback">AV</span>
+        <span>The Alchemist's Vault</span>
+      </div>
+      <div class="footer-links">
+        <a href="#shop">Shop</a>
+        <a href="#story">About</a>
+        <a href="#newsletter">Newsletter</a>
+        <a href="mailto:hello@thealchemistsvault.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
